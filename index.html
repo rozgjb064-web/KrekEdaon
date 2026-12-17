@@ -449,11 +449,66 @@ Neem contact op voor beschikbaarheid.
 <h2>Foto's</h2>
 
 <div class="gallery">
-
-<img src="images/KrekEdaon.jpg"
-alt="Bandfoto van Krek Edaon">
-
+  <img src="images/KrekEdaon.jpg" alt="Bandfoto van Krek Edaon">
 </div>
+
+<h3>Onze fotoalbums</h3>
+
+<details style="margin:20px 0;">
+  <summary style="cursor:pointer; padding:15px; background:#5b402c; color:white; border-radius:8px; font-size:20px;">
+    📸 Optreden Havelte
+  </summary>
+
+  <div id="album-havelte" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; padding:20px 0;"></div>
+</details>
+
+<script>
+(function () {
+  const bestanden = [
+    "20240217_185118.jpg",
+    "20240217_185536.jpg",
+    "20240217_192150.jpg",
+    "20240217_202353.jpg",
+    "20240217_204649.jpg",
+    "20240217_205956.jpg",
+    "20240217_210034.jpg",
+    "20240217_210056.jpg",
+    "20240217_210122.jpg",
+    "20240217_212828.jpg",
+    "20240217_212929.jpg",
+    "20240217_213018.jpg",
+    "20240217_213025.jpg",
+    "20240217_213054.jpg",
+    "20240217_213943.jpg",
+    "20240217_214116.jpg",
+    "20240217_214306.jpg",
+    "20240217_214412.jpg",
+    "20240217_214444.jpg",
+    "20240217_214833.jpg",
+    "20240217_214836.jpg"
+  ];
+
+  const album = document.getElementById("album-havelte");
+
+  bestanden.forEach(bestand => {
+    const link = document.createElement("a");
+    const pad = "fotos/Havelte/" + bestand;
+    link.href = pad;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const foto = document.createElement("img");
+    foto.src = pad;
+    foto.alt = "Optreden Krek Edaon in Havelte";
+    foto.loading = "lazy";
+    foto.style.cssText = "width:100%;height:150px;object-fit:cover;border-radius:8px;";
+    foto.onerror = () => link.remove();
+
+    link.appendChild(foto);
+    album.appendChild(link);
+  });
+})();
+</script>
 
 </div>
 </section>
