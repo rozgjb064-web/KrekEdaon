@@ -463,7 +463,51 @@ Neem contact op voor beschikbaarheid.
   <div id="album-wolvega"
        style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; padding:20px 0;">
   </div>
-</details>    
+</details>   
+<script>
+(function () {
+  const bestanden = [
+    "20240808_190749.jpg",
+    "20240808_193309.jpg",
+    "20240808_193320.jpg",
+    "20240808_194941.jpg",
+    "20240808_194944.jpg",
+    "20240808_194948.jpg",
+    "20240808_202129.jpg",
+    "20240808_202135.jpg",
+    "20240808_202143.jpg",
+    "20240808_202152.jpg",
+    "20240808_202217.jpg",
+    "20240808_202218.jpg",
+    "20240808_204835.jpg",
+    "20240808_204946.jpg",
+    "20240808_205007.jpg",
+    "20240808_205019.jpg",
+    "20240808_205022.jpg",
+    "20240808_205027.jpg"
+  ];
+
+  const album = document.getElementById("album-wolvega");
+
+  bestanden.forEach(bestand => {
+    const link = document.createElement("a");
+    const pad = "fotos/Wolvega/" + bestand;
+    link.href = pad;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const foto = document.createElement("img");
+    foto.src = pad;
+    foto.alt = "Krek Edaon optreden Wolvega";
+    foto.loading = "lazy";
+    foto.style.cssText =
+      "width:100%;height:150px;object-fit:cover;border-radius:8px;";
+
+    link.appendChild(foto);
+    album.appendChild(link);
+  });
+})();
+</script>
 <details style="margin:20px 0;">
   <summary style="cursor:pointer; padding:15px; background:#5b402c; color:white; border-radius:8px; font-size:20px;">
     📸 17-02-2024 Brugwachterfestival Havelte
