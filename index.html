@@ -490,6 +490,29 @@ Neem contact op voor beschikbaarheid.
 
   const album = document.getElementById("album-wolvega");
 
+bestanden.forEach(bestand => {
+    const link = document.createElement("a");
+    const pad = "fotos/Wolvega/" + bestand;
+
+    link.href = pad;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const foto = document.createElement("img");
+    foto.src = pad;
+    foto.alt = "Krek Edaon optreden Wolvega";
+    foto.loading = "lazy";
+    foto.style.cssText =
+      "width:100%;height:150px;object-fit:cover;border-radius:8px;display:block;";
+
+    foto.onerror = () => link.remove();
+
+    link.appendChild(foto);
+    album.appendChild(link);
+  });
+})();
+</script>
+
 <details style="margin:20px 0;">
   <summary style="cursor:pointer; padding:15px; background:#5b402c; color:white; border-radius:8px; font-size:20px;">
     📸 17-02-2024 Brugwachterfestival Havelte
