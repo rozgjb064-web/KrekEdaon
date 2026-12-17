@@ -853,4 +853,19 @@ document.getElementById('contactForm')
 </script>
 <!-- Einde fotoviewer -->
 </body>
+<style>
+#album-havelte img {
+  width: 100% !important;
+  height: 150px !important;
+  object-fit: cover !important;
+  border-radius: 8px;
+  display: block;
+}
+
+#album-havelte {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+  gap: 12px !important;
+}
+</style>
 </html>
