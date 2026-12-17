@@ -454,60 +454,6 @@ Neem contact op voor beschikbaarheid.
 
 <h3>Onze fotoalbums</h3>
 
-<!-- Fotoalbum Wolvega -->
-<details style="margin:20px 0;">
-  <summary style="cursor:pointer; padding:15px; background:#5b402c; color:white; border-radius:8px; font-size:20px;">
-    📸 08-08-2024 Wolvega
-  </summary>
-
-  <div id="album-wolvega"
-       style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; padding:20px 0;">
-  </div>
-</details>   
-<script>
-(function () {
-  const bestanden = [
-    "20240808_190749.jpg",
-    "20240808_193309.jpg",
-    "20240808_193320.jpg",
-    "20240808_194941.jpg",
-    "20240808_194944.jpg",
-    "20240808_194948.jpg",
-    "20240808_202129.jpg",
-    "20240808_202135.jpg",
-    "20240808_202143.jpg",
-    "20240808_202152.jpg",
-    "20240808_202217.jpg",
-    "20240808_202218.jpg",
-    "20240808_204835.jpg",
-    "20240808_204946.jpg",
-    "20240808_205007.jpg",
-    "20240808_205019.jpg",
-    "20240808_205022.jpg",
-    "20240808_205027.jpg"
-  ];
-
-  const album = document.getElementById("album-wolvega");
-
-  bestanden.forEach(bestand => {
-    const link = document.createElement("a");
-    const pad = "fotos/Wolvega/" + bestand;
-    link.href = pad;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-
-    const foto = document.createElement("img");
-    foto.src = pad;
-    foto.alt = "Krek Edaon optreden Wolvega";
-    foto.loading = "lazy";
-    foto.style.cssText =
-      "width:100%;height:150px;object-fit:cover;border-radius:8px;";
-
-    link.appendChild(foto);
-    album.appendChild(link);
-  });
-})();
-</script>
 <details style="margin:20px 0;">
   <summary style="cursor:pointer; padding:15px; background:#5b402c; color:white; border-radius:8px; font-size:20px;">
     📸 17-02-2024 Brugwachterfestival Havelte
@@ -542,7 +488,7 @@ Neem contact op voor beschikbaarheid.
     "20240217_214836.jpg"
   ];
 
- const album = document.getElementById("album-havelte");
+  const album = document.getElementById("album-havelte");
 
   bestanden.forEach(bestand => {
     const link = document.createElement("a");
@@ -789,34 +735,27 @@ document.getElementById('contactForm')
 </dialog>
 
 <script>
-<script>
 (() => {
+  const album = document.getElementById("album-havelte");
   const viewer = document.getElementById("fotoViewer");
   const groteFoto = document.getElementById("groteFoto");
   const teller = document.getElementById("fotoTeller");
-
-  let fotos = [];
   let positie = 0;
+  let fotos = [];
 
   function toonFoto() {
     if (!fotos.length) return;
-
     groteFoto.src = fotos[positie].href;
     teller.textContent = `${positie + 1} van ${fotos.length}`;
   }
 
-  document.addEventListener("click", function(event) {
+  album.addEventListener("click", (event) => {
     const link = event.target.closest("a");
-    if (!link) return;
-
-    const album = link.closest("#album-wolvega, #album-havelte");
-    if (!album) return;
+    if (!link || !album.contains(link)) return;
 
     event.preventDefault();
-
     fotos = Array.from(album.querySelectorAll("a"));
     positie = fotos.indexOf(link);
-
     if (positie < 0) return;
 
     toonFoto();
@@ -825,7 +764,6 @@ document.getElementById('contactForm')
 
   function blader(richting) {
     if (!fotos.length) return;
-
     positie = (positie + richting + fotos.length) % fotos.length;
     toonFoto();
   }
@@ -843,9 +781,8 @@ document.getElementById('contactForm')
     groteFoto.removeAttribute("src");
   });
 
-  document.addEventListener("keydown", event => {
+  document.addEventListener("keydown", (event) => {
     if (!viewer.open) return;
-
     if (event.key === "ArrowLeft") blader(-1);
     if (event.key === "ArrowRight") blader(1);
   });
@@ -853,19 +790,4 @@ document.getElementById('contactForm')
 </script>
 <!-- Einde fotoviewer -->
 </body>
-<style>
-#album-havelte img {
-  width: 100% !important;
-  height: 150px !important;
-  object-fit: cover !important;
-  border-radius: 8px;
-  display: block;
-}
-
-#album-havelte {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
-  gap: 12px !important;
-}
-</style>
 </html>
