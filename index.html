@@ -736,34 +736,46 @@ document.getElementById('contactForm')
 
 <script>
 (() => {
-  const album = document.getElementById("album-havelte");
   const viewer = document.getElementById("fotoViewer");
   const groteFoto = document.getElementById("groteFoto");
   const teller = document.getElementById("fotoTeller");
-  let positie = 0;
+
   let fotos = [];
+  let positie = 0;
 
   function toonFoto() {
     if (!fotos.length) return;
+
     groteFoto.src = fotos[positie].href;
-    teller.textContent = `${positie + 1} van ${fotos.length}`;
+    teller.textContent = (positie + 1) + " van " + fotos.length;
   }
 
-  album.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-    if (!link || !album.contains(link)) return;
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest(
+      "#album-wolvega a, #album-havelte a"
+    );
+
+    if (!link) return;
 
     event.preventDefault();
+
+    const album = link.closest(
+      "#album-wolvega, #album-havelte"
+    );
+
     fotos = Array.from(album.querySelectorAll("a"));
     positie = fotos.indexOf(link);
+
     if (positie < 0) return;
 
     toonFoto();
-    viewer.showModal();
-  });
+
+    if (!viewer.open) viewer.showModal();
+  }, true);
 
   function blader(richting) {
     if (!fotos.length) return;
+
     positie = (positie + richting + fotos.length) % fotos.length;
     toonFoto();
   }
@@ -781,8 +793,9 @@ document.getElementById('contactForm')
     groteFoto.removeAttribute("src");
   });
 
-  document.addEventListener("keydown", (event) => {
+  document.addEventListener("keydown", event => {
     if (!viewer.open) return;
+
     if (event.key === "ArrowLeft") blader(-1);
     if (event.key === "ArrowRight") blader(1);
   });
