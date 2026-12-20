@@ -519,6 +519,7 @@ Neem contact op voor beschikbaarheid.
        style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; padding:20px 0;">
   </div>
 </details>
+
 <script>
 (function () {
   const bestanden = [
@@ -537,6 +538,7 @@ Neem contact op voor beschikbaarheid.
   bestanden.forEach(bestand => {
     const link = document.createElement("a");
     const pad = "fotos/Noordwolde/" + bestand;
+
     link.href = pad;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -547,9 +549,9 @@ Neem contact op voor beschikbaarheid.
     foto.loading = "lazy";
     foto.style.cssText =
       "width:100%;height:150px;object-fit:cover;border-radius:8px;";
-      
-      link.appendChild(foto);
-      album.appendChild(link);
+
+    link.appendChild(foto);
+    album.appendChild(link);
   });
 })();
 </script>
