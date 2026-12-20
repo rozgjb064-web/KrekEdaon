@@ -514,28 +514,11 @@ Neem contact op voor beschikbaarheid.
   <summary style="cursor:pointer;padding:15px;background:#5b402c;color:white;border-radius:8px;font-size:20px;">
     📸 20-04-2024 Noordwolde
   </summary>
+
   <div id="album-noordwolde"
        style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;padding:20px 0;">
   </div>
 </details>
-
-<div id="noordwolde-viewer" role="dialog" aria-label="Fotoviewer Noordwolde"
-     style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;flex-direction:column;">
-
-  <button type="button" id="nw-sluiten" aria-label="Sluiten"
-          style="position:absolute;top:15px;right:20px;color:white;background:none;border:0;font-size:36px;cursor:pointer;">×</button>
-
-  <img id="nw-groot" alt="Foto Noordwolde"
-       style="max-width:85%;max-height:75vh;object-fit:contain;">
-
-  <div style="display:flex;gap:30px;align-items:center;margin-top:20px;color:white;">
-    <button type="button" id="nw-vorige" aria-label="Vorige foto"
-            style="font-size:30px;color:white;background:none;border:0;cursor:pointer;">❮</button>
-    <span id="nw-teller"></span>
-    <button type="button" id="nw-volgende" aria-label="Volgende foto"
-            style="font-size:30px;color:white;background:none;border:0;cursor:pointer;">❯</button>
-  </div>
-</div>
 
 <script>
 (function () {
@@ -551,53 +534,24 @@ Neem contact op voor beschikbaarheid.
   ];
 
   const album = document.getElementById("album-noordwolde");
-  const viewer = document.getElementById("noordwolde-viewer");
-  const groot = document.getElementById("nw-groot");
-  const teller = document.getElementById("nw-teller");
-  let huidig = 0;
 
-  function toon(index) {
-    huidig = (index + bestanden.length) % bestanden.length;
-    groot.src = "fotos/Noordwolde/" + bestanden[huidig];
-    teller.textContent = (huidig + 1) + " / " + bestanden.length;
-    viewer.style.display = "flex";
-  }
+  bestanden.forEach(bestand => {
+    const link = document.createElement("a");
+    const pad = "fotos/Noordwolde/" + bestand;
 
-  function sluit() {
-    viewer.style.display = "none";
-  }
+    link.href = pad;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
 
-  bestanden.forEach((bestand, index) => {
-    const knop = document.createElement("button");
-    knop.type = "button";
-    knop.setAttribute("aria-label", "Open foto " + (index + 1));
-    knop.style.cssText = "padding:0;border:0;background:none;cursor:pointer;";
-
-    const img = document.createElement("img");
-    img.src = "fotos/Noordwolde/" + bestand;
-    img.alt = "Noordwolde foto " + (index + 1);
-    img.loading = "lazy";
-    img.style.cssText =
+    const foto = document.createElement("img");
+    foto.src = pad;
+    foto.alt = "Krek Edaon optreden Noordwolde";
+    foto.loading = "lazy";
+    foto.style.cssText =
       "width:100%;height:150px;object-fit:cover;border-radius:8px;";
 
-    knop.appendChild(img);
-    knop.addEventListener("click", () => toon(index));
-    album.appendChild(knop);
-  });
-
-  document.getElementById("nw-sluiten").addEventListener("click", sluit);
-  document.getElementById("nw-vorige").addEventListener("click", () => toon(huidig - 1));
-  document.getElementById("nw-volgende").addEventListener("click", () => toon(huidig + 1));
-
-  viewer.addEventListener("click", e => {
-    if (e.target === viewer) sluit();
-  });
-
-  document.addEventListener("keydown", e => {
-    if (viewer.style.display !== "flex") return;
-    if (e.key === "Escape") sluit();
-    if (e.key === "ArrowLeft") toon(huidig - 1);
-    if (e.key === "ArrowRight") toon(huidig + 1);
+    link.appendChild(foto);
+    album.appendChild(link);
   });
 })();
 </script>
