@@ -854,27 +854,28 @@ document.getElementById('contactForm')
   }
 
   document.addEventListener("click", function(event) {
-    const link = event.target.closest(
-      "#album-wolvega a, #album-noordwolde a, #album-havelte a"
-    );
+  const link = event.target.closest("a");
+  if (!link) return;
 
-    if (!link) return;
+  const album = link.closest(
+    "#album-wolvega, #album-noordwolde, #album-havelte"
+  );
 
-    event.preventDefault();
+  if (!album) return;
 
-    const album = link.closest(
-      "#album-wolvega, #album-noordwolde, #album-havelte"
-    );
+  event.preventDefault();
 
-    fotos = Array.from(album.querySelectorAll("a"));
-    positie = fotos.indexOf(link);
+  fotos = Array.from(album.querySelectorAll("a"));
+  positie = fotos.indexOf(link);
 
-    if (positie < 0) return;
+  if (positie < 0) return;
 
-    toonFoto();
+  toonFoto();
 
-    if (!viewer.open) viewer.showModal();
-  }, true);
+  if (!viewer.open) {
+    viewer.showModal();
+  }
+});
 
   function blader(richting) {
     if (!fotos.length) return;
