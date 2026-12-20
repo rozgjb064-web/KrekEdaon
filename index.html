@@ -453,6 +453,7 @@ Neem contact op voor beschikbaarheid.
 </div>
 
 <h3>Onze fotoalbums</h3>
+
 <!-- Fotoalbum Wolvega -->
 <details style="margin:20px 0;">
   <summary style="cursor:pointer; padding:15px; background:#5b402c; color:white; border-radius:8px; font-size:20px;">
@@ -462,66 +463,57 @@ Neem contact op voor beschikbaarheid.
   <div id="album-wolvega"
        style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; padding:20px 0;">
   </div>
-</details>
-
+</details>   
 <script>
 (function () {
   const bestanden = [
-
-    "20240217_185118.jpg",
-    "20240217_185536.jpg",
-    "20240217_192150.jpg",
-    "20240217_202353.jpg",
-    "20240217_204649.jpg",
-    "20240217_205956.jpg",
-    "20240217_210034.jpg",
-    "20240217_210056.jpg",
-    "20240217_210122.jpg",
-    "20240217_212828.jpg",
-    "20240217_212929.jpg",
-    "20240217_213018.jpg",
-    "20240217_213025.jpg",
-    "20240217_213054.jpg",
-    "20240217_213943.jpg",
-    "20240217_214116.jpg",
-    "20240217_214306.jpg",
-    "20240217_214412.jpg",
-    "20240217_214444.jpg",
-    "20240217_214833.jpg",
-    "20240217_214836.jpg"
+    "20240808_190749.jpg",
+    "20240808_193309.jpg",
+    "20240808_193320.jpg",
+    "20240808_194941.jpg",
+    "20240808_194944.jpg",
+    "20240808_194948.jpg",
+    "20240808_202129.jpg",
+    "20240808_202135.jpg",
+    "20240808_202143.jpg",
+    "20240808_202152.jpg",
+    "20240808_202217.jpg",
+    "20240808_202218.jpg",
+    "20240808_204835.jpg",
+    "20240808_204946.jpg",
+    "20240808_205007.jpg",
+    "20240808_205019.jpg",
+    "20240808_205022.jpg",
+    "20240808_205027.jpg"
   ];
 
   const album = document.getElementById("album-wolvega");
 
   bestanden.forEach(bestand => {
     const link = document.createElement("a");
-    const pad = "fotos/wolvega/" + bestand;
+    const pad = "fotos/Wolvega/" + bestand;
     link.href = pad;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
 
     const foto = document.createElement("img");
     foto.src = pad;
-    foto.alt = "Optreden Krek Edaon in Wolvega";
+    foto.alt = "Krek Edaon optreden Wolvega";
     foto.loading = "lazy";
-    foto.style.cssText = "width:100%;height:150px;object-fit:cover;border-radius:8px;";
-    foto.onerror = () => link.remove();
+    foto.style.cssText =
+      "width:100%;height:150px;object-fit:cover;border-radius:8px;";
 
     link.appendChild(foto);
     album.appendChild(link);
   });
 })();
-
-<!-- Einde album Wolvega -->
-
+</script>
 <details style="margin:20px 0;">
   <summary style="cursor:pointer; padding:15px; background:#5b402c; color:white; border-radius:8px; font-size:20px;">
     📸 17-02-2024 Brugwachterfestival Havelte
   </summary>
 
-  <div id="album-havelte" 
-      style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; padding:20px 0;">
- </div>                                                                                                          
+  <div id="album-havelte" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; padding:20px 0;"></div>
 </details>
 
 <script>
@@ -571,7 +563,6 @@ Neem contact op voor beschikbaarheid.
   });
 })();
 </script>
-
 </div>
 </section>
 
